@@ -1,0 +1,21 @@
+Time=5000 ns   | Floor=0 | UP=0 | DOWN=0 | DOOR=0 | Requests=0000
+Time=15000 ns  | Floor=0 | UP=0 | DOWN=0 | DOOR=0 | Requests=0000
+Time=25000 ns  | Floor=0 | UP=0 | DOWN=0 | DOOR=0 | Requests=1000
+Time=35000 ns  | Floor=0 | UP=1 | DOWN=0 | DOOR=0 | Requests=1000
+Time=45000 ns  | Floor=1 | UP=1 | DOWN=0 | DOOR=0 | Requests=1000
+Time=55000 ns  | Floor=2 | UP=1 | DOWN=0 | DOOR=0 | Requests=1000
+Time=65000 ns  | Floor=3 | UP=1 | DOWN=0 | DOOR=0 | Requests=0000
+Time=75000 ns  | Floor=3 | UP=0 | DOWN=0 | DOOR=1 | Requests=0000
+
+Time=115000 ns | Floor=3 | UP=0 | DOWN=1 | DOOR=0 | Requests=0010
+Time=125000 ns | Floor=2 | UP=0 | DOWN=1 | DOOR=0 | Requests=0010
+Time=135000 ns | Floor=1 | UP=0 | DOWN=1 | DOOR=0 | Requests=0000
+Time=145000 ns | Floor=1 | UP=0 | DOWN=0 | DOOR=1 | Requests=0000
+
+Time=185000 ns | Floor=1 | UP=0 | DOWN=1 | DOOR=0 | Requests=0001
+Time=195000 ns | Floor=0 | UP=0 | DOWN=1 | DOOR=0 | Requests=0000
+Time=205000 ns | Floor=0 | UP=0 | DOWN=0 | DOOR=1 | Requests=0000
+
+----------------------------------------
+Elevator simulation completed.
+----------------------------------------

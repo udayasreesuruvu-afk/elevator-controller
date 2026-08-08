@@ -1,0 +1,305 @@
+# 4-Floor Elevator Controller Using Verilog HDL
+
+A **4-floor elevator controller designed using Verilog HDL and Finite State Machine (FSM)** concepts.
+
+The controller manages elevator movement between floors 0–3 based on floor requests. It controls the elevator motor direction and door operation and includes a complete Verilog testbench for simulation.
+
+## Features
+
+* 4-floor elevator controller
+* FSM-based design
+* Floor requests for floors 0, 1, 2, and 3
+* Up and down motor control
+* Automatic floor detection
+* Door-open control
+* Reset functionality
+* Verilog testbench included
+* VCD waveform generation
+* Compatible with Icarus Verilog and GTKWave
+* Suitable for FPGA/RTL design learning
+
+## Project Structure
+
+```text
+elevator-controller-verilog/
+│
+├── src/
+│   └── elevator_controller.v
+│
+├── tb/
+│   └── elevator_controller_tb.v
+│
+├── simulation/
+│   └── simulation_output.txt
+│
+├── waveform/
+│   └── elevator.vcd
+│
+└── README.md
+```
+
+## Elevator Floors
+
+The design supports four floors:
+
+```text
++---------+
+| Floor 3 |
++---------+
+     ▲
+     │
+     ▼
++---------+
+| Floor 2 |
++---------+
+     ▲
+     │
+     ▼
++---------+
+| Floor 1 |
++---------+
+     ▲
+     │
+     ▼
++---------+
+| Floor 0 |
++---------+
+```
+
+## Inputs
+
+| Signal       | Description       |
+| ------------ | ----------------- |
+| `clk`        | System clock      |
+| `reset`      | Active-high reset |
+| `floor0_req` | Request floor 0   |
+| `floor1_req` | Request floor 1   |
+| `floor2_req` | Request floor 2   |
+| `floor3_req` | Request floor 3   |
+
+## Outputs
+
+| Signal          | Description              |
+| --------------- | ------------------------ |
+| `current_floor` | Current elevator floor   |
+| `motor_up`      | Elevator moving upward   |
+| `motor_down`    | Elevator moving downward |
+| `door_open`     | Elevator door is open    |
+
+## FSM States
+
+The controller uses four states:
+
+```text
++-------+
+| IDLE  |
++-------+
+    |
+    | Floor request
+    ▼
++----------+
+| MOVE_UP  |
++----------+
+    |
+    | Target floor
+    ▼
++------------+
+| DOOR_OPEN  |
++------------+
+    |
+    ▼
++-------+
+| IDLE  |
++-------+
+```
+
+The controller also supports downward movement:
+
+```text
++------------+
+| MOVE_DOWN  |
++------------+
+      |
+      | Target floor reached
+      ▼
++------------+
+| DOOR_OPEN  |
++------------+
+```
+
+### IDLE
+
+The elevator waits for a floor request.
+
+### MOVE_UP
+
+The elevator moves one floor upward per clock cycle.
+
+### MOVE_DOWN
+
+The elevator moves one floor downward per clock cycle.
+
+### DOOR_OPEN
+
+The elevator has reached the requested floor and opens the door.
+
+## Example Operation
+
+Initially:
+
+```text
+Floor = 0
+```
+
+If floor 3 is requested:
+
+```text
+0 → 1 → 2 → 3
+```
+
+The door then opens at floor 3.
+
+If floor 1 is subsequently requested:
+
+```text
+3 → 2 → 1
+```
+
+The door opens at floor 1.
+
+## Simulation
+
+### Compile with Icarus Verilog
+
+```bash
+iverilog -o elevator_sim \
+src/elevator_controller.v \
+tb/elevator_controller_tb.v
+```
+
+### Run simulation
+
+```bash
+vvp elevator_sim
+```
+
+### Generate waveform
+
+The testbench automatically generates:
+
+```text
+elevator.vcd
+```
+
+### View waveform
+
+```bash
+gtkwave elevator.vcd
+```
+
+## Example Simulation
+
+```text
+Floor 0
+   |
+   | UP
+   v
+Floor 1
+   |
+   | UP
+   v
+Floor 2
+   |
+   | UP
+   v
+Floor 3
+   |
+   | DOOR OPEN
+```
+
+The elevator can then receive another request and travel in the opposite direction.
+
+## Design Concepts Demonstrated
+
+This project demonstrates several important digital-design concepts:
+
+* Finite State Machines
+* Sequential logic
+* Combinational logic
+* Counters
+* Registers
+* Clocked state transitions
+* Reset logic
+* RTL design
+* Testbench development
+* Simulation
+* Waveform analysis
+
+## Possible Improvements
+
+The project can be extended with:
+
+1. Inside elevator buttons
+2. External UP/DOWN buttons
+3. Seven-segment floor display
+4. Door open/close timing
+5. Emergency stop
+6. Overload detection
+7. Door obstruction sensor
+8. Priority scheduling
+9. Multiple elevators
+10. Seven-segment display driver
+11. FPGA board implementation
+12. Buzzer/alarm
+13. Floor request queue
+14. Separate call buttons for UP and DOWN
+
+## FPGA Implementation
+
+For FPGA implementation, the outputs can be connected to LEDs or a seven-segment display.
+
+For example:
+
+```text
+motor_up   → FPGA LED
+motor_down → FPGA LED
+door_open  → FPGA LED
+current_floor → Seven Segment Display
+```
+
+The floor request inputs can be connected to push buttons.
+
+A practical FPGA implementation should also add **push-button debouncing** and appropriate timing for motor and door operation.
+
+## Tools
+
+Recommended tools:
+
+* Icarus Verilog
+* GTKWave
+* ModelSim
+* QuestaSim
+* Vivado
+* Verilator
+
+## Learning Objectives
+
+After completing this project, you should understand:
+
+* How an FSM controls a real-world system
+* How Verilog represents hardware states
+* How to design sequential and combinational logic
+* How to create a Verilog testbench
+* How to simulate RTL
+* How to analyze waveforms
+* How an elevator controller can be implemented digitally
+
+## License
+
+This project is intended for educational and personal use.
+
+## Author
+
+**4-Floor Elevator Controller using Verilog HDL**
+
+If this project was useful, consider giving the repository a ⭐ on GitHub.
